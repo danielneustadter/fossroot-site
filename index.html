@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fossroot — the open-source replacement for DISA InstallRoot</title>
+  <meta name="description" content="Fossroot is an open-source, cross-platform replacement for DISA InstallRoot — a single binary that fetches, verifies, and installs DoD PKI certificates with pinned-root, fail-closed verification.">
+  <meta property="og:title" content="Fossroot — open-source DoD PKI trust store manager">
+  <meta property="og:description" content="A modern, auditable, cross-platform replacement for DISA's InstallRoot. Never ships certificates — fetches them live from DISA and verifies everything against pinned DoD roots.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fossroot.com/">
+  <meta property="og:image" content="https://fossroot.com/assets/gui.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Fossroot home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4 L56 12 V30 C56 45 46 55 32 60 C18 55 8 45 8 30 V12 Z" fill="#161b22" stroke="#f0883e" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M20 32 L28 40 L44 24" fill="none" stroke="#3fb950" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>fossroot</span>
+    </a>
+    <div class="nav-links">
+      <a href="#why">Why</a>
+      <a href="#trust">Trust model</a>
+      <a href="#demo">Demo</a>
+      <a href="#cli">CLI</a>
+      <a href="#suite">Suite</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/danielneustadter/fossroot">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <p class="eyebrow">Open source · Rust · Windows / macOS / Linux</p>
+    <h1>The open-source replacement for<br><span class="accent">DISA InstallRoot</span></h1>
+    <p class="lede">
+      Fossroot is a single-binary manager for DoD PKI CA certificate trust stores.
+      It fetches the official bundle live from DISA, cryptographically verifies every byte
+      against root fingerprints pinned in auditable source code, shows you an exact diff —
+      and only then touches your machine.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/danielneustadter/fossroot">View on GitHub</a>
+      <a class="btn btn-ghost" href="#trust">How the verification works</a>
+    </div>
+    <div class="stat-row" role="list">
+      <div class="stat" role="listitem"><span class="stat-num">0</span><span class="stat-label">certificates bundled — always fetched live from DISA</span></div>
+      <div class="stat" role="listitem"><span class="stat-num">4</span><span class="stat-label">DoD root CAs pinned by SHA-256 in source</span></div>
+      <div class="stat" role="listitem"><span class="stat-num">1</span><span class="stat-label">portable binary — GUI + CLI, no installer, no telemetry</span></div>
+      <div class="stat" role="listitem"><span class="stat-num">3</span><span class="stat-label">platforms: Windows, macOS, Linux</span></div>
+    </div>
+
+    <div class="terminal" id="terminal" aria-label="Fossroot CLI demo">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="terminal-title">fossroot status</span>
+      </div>
+      <pre class="terminal-body" id="terminal-body"><span class="t-prompt">$</span> <span id="typed"></span><span class="cursor" id="cursor">▋</span><span id="t-output"></span></pre>
+    </div>
+    <p class="terminal-note">Real output — a read-only <code>fossroot status</code> run: fetch, verify, diff. Nothing is installed without an explicit command.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="why">
+  <div class="container">
+    <p class="eyebrow">The problem</p>
+    <h2>InstallRoot got you on DoD sites.<br>It also stopped moving.</h2>
+    <p class="section-lede">
+      Accessing DoD websites — OWA, myPay, MilConnect — from a personal computer requires the
+      DoD PKI root and intermediate CAs in your machine's trust store. DISA's InstallRoot does
+      this, but it is Windows-only, closed source, and frozen at v5.6 (2024). Installing
+      government root CAs is the highest-trust operation you can perform on a personal machine.
+      You should be able to read the code that does it.
+    </p>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">DISA InstallRoot 5.6</th><th scope="col" class="col-foss">Fossroot</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Platforms</th>
+            <td><span class="mark no">✕</span> Windows only</td>
+            <td class="col-foss"><span class="mark yes">✓</span> Windows, macOS, Linux</td>
+          </tr>
+          <tr>
+            <th scope="row">Source code</th>
+            <td><span class="mark no">✕</span> Closed</td>
+            <td class="col-foss"><span class="mark yes">✓</span> 100% open — MIT / Apache-2.0</td>
+          </tr>
+          <tr>
+            <th scope="row">Maintenance</th>
+            <td><span class="mark no">✕</span> Frozen at v5.6 (2024)</td>
+            <td class="col-foss"><span class="mark yes">✓</span> Actively developed</td>
+          </tr>
+          <tr>
+            <th scope="row">Footprint</th>
+            <td>Windows installer</td>
+            <td class="col-foss"><span class="mark yes">✓</span> Single portable exe — no installer, no services, no telemetry, no config files</td>
+          </tr>
+          <tr>
+            <th scope="row">Auditability</th>
+            <td><span class="mark no">✕</span> Closed source — you can't inspect what it does to your trust store</td>
+            <td class="col-foss"><span class="mark yes">✓</span> Every line that touches your trust store is public, in memory-safe Rust</td>
+          </tr>
+          <tr>
+            <th scope="row">Verification</th>
+            <td>Opaque</td>
+            <td class="col-foss"><span class="mark yes">✓</span> DISA's CMS-signed manifest + every certificate chain verified against pinned DoD roots — fail-closed</td>
+          </tr>
+          <tr>
+            <th scope="row">Uninstall</th>
+            <td>—</td>
+            <td class="col-foss"><span class="mark yes">✓</span> Removes exactly the certificates the bundle manages, nothing else — delete the exe and it's gone</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="trust">
+  <div class="container">
+    <p class="eyebrow">Trust model</p>
+    <h2>Don't trust it. Verify it.</h2>
+    <p class="section-lede">
+      You shouldn't blindly trust <em>any</em> third-party root-CA installer — including this
+      one. So Fossroot is built to need as little trust as possible:
+    </p>
+    <div class="grid grid-4 steps">
+      <div class="card step">
+        <span class="step-num">1</span>
+        <h3>Never ships certificates</h3>
+        <p>The bundle is always fetched live from DISA's own distribution point,
+        <code>dl.dod.cyber.mil</code>. The only cert material in the binary is four DoD
+        <em>root</em> CAs, embedded purely as verification anchors.</p>
+      </div>
+      <div class="card step">
+        <span class="step-num">2</span>
+        <h3>Verifies DISA's signature</h3>
+        <p>The bundle's CMS-signed checksum manifest is verified back to DoD root CAs whose
+        SHA-256 fingerprints are pinned in the source code — not in a config file someone can
+        swap out.</p>
+      </div>
+      <div class="card step">
+        <span class="step-num">3</span>
+        <h3>Verifies every chain</h3>
+        <p>Every certificate in the bundle must chain — with real RSA and ECDSA signature
+        verification — to a pinned DoD root, or the whole bundle is rejected outright.</p>
+      </div>
+      <div class="card step">
+        <span class="step-num">4</span>
+        <h3>Fails closed, diffs first</h3>
+        <p>One bad signature or checksum and nothing installs. When verification passes, you
+        see the full diff — installed, missing, expired, stale — before anything changes.</p>
+      </div>
+    </div>
+
+    <div class="pins">
+      <div class="pins-head">
+        <span class="pins-title">The pinned anchors</span>
+        <a class="pins-link" href="https://github.com/danielneustadter/fossroot/blob/main/crates/fossroot-core/src/verify.rs">crates/fossroot-core/src/verify.rs →</a>
+      </div>
+      <pre class="pins-body"><span class="t-dim">// SHA-256 fingerprints — every verification path ends here</span>
+<span class="t-green">DoD Root CA 3</span>  b107b33f453e5510f68e513110c6f6944bacc263df0137f821c1b3c2f8f863d2
+<span class="t-green">DoD Root CA 4</span>  559a5189452b13f8233f0022363c06f26e3c517c1d4b77445035959df3244f74
+<span class="t-green">DoD Root CA 5</span>  1f4ede9dc2a241f6521bf518424acd49ebe84420e69daf5bac57af1f8ee294a9
+<span class="t-green">DoD Root CA 6</span>  2a5e41aca93df7cc496d2369b7a0a037045d502f1abaaf76975fc07c6660cf93</pre>
+      <p class="pins-note">DISA signs every bundle group's manifest with a DoD PKE credential, so these four
+      anchors transitively verify the DoD, ECA, JITC, and WCF bundles. Each embedded anchor is
+      checked against its pin at load.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demo">
+  <div class="container">
+    <p class="eyebrow">See it</p>
+    <h2>One binary. Both interfaces.</h2>
+    <p class="section-lede">
+      Run <code>fossroot</code> with no arguments and you get a native GUI (pure Rust — no
+      WebView). Pass arguments and it's a CLI for scripts and CI. The same verification engine
+      runs either way, and the diff you see is exactly what will change.
+    </p>
+    <figure class="shot">
+      <img src="assets/gui.png" alt="Fossroot GUI showing a verified DoD PKI bundle, per-store install counts, and a certificate-by-certificate diff" width="1180" height="780" loading="lazy">
+      <figcaption>The GUI: manifest signature and chain verification up top, per-store coverage, and a certificate-level diff with one-click install of exactly what's missing.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/cli.png" alt="Fossroot CLI status output showing bundle verification and per-certificate install state" loading="lazy">
+      <figcaption>The CLI: <code>fossroot status</code> is read-only and script-friendly (<code>--json</code> available) — drop it in a login script or a compliance check.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-alt" id="cli">
+  <div class="container">
+    <p class="eyebrow">Usage</p>
+    <h2>Everything InstallRoot does, scriptable.</h2>
+    <div class="usage-grid">
+      <pre class="code-block"><span class="t-dim"># GUI</span>
+fossroot
+
+<span class="t-dim"># read-only verification + coverage report</span>
+fossroot status
+fossroot status --json
+
+<span class="t-dim"># install missing certs (current user, no admin)</span>
+fossroot install
+
+<span class="t-dim"># machine-wide + prune stale DoD CAs (elevated)</span>
+fossroot install --machine --prune
+
+<span class="t-dim"># uninstall everything the bundle manages</span>
+fossroot remove
+
+<span class="t-dim"># dump .cer files + PEM chain (Firefox, WSL, ...)</span>
+fossroot export --out d:
+
+<span class="t-dim"># air-gapped: use a hand-carried bundle</span>
+fossroot status --offline bundle.zip
+
+<span class="t-dim"># ECA / JITC / WCF bundle groups</span>
+fossroot --group eca status</pre>
+      <div class="usage-points">
+        <div class="point"><h3>No admin required</h3><p>Installs to the per-user trust store by default — Windows shows its own confirmation for each root. Machine-wide needs an elevated shell, like anything else.</p></div>
+        <div class="point"><h3>Air-gap friendly</h3><p><code>--offline</code> takes a hand-carried bundle zip and runs the identical verification pipeline against it.</p></div>
+        <div class="point"><h3>All four bundle groups</h3><p>DoD, ECA, JITC, and WCF — selectable in the GUI or with <code>--group</code>.</p></div>
+        <div class="point"><h3>Exports for everything else</h3><p>Firefox profile, WSL, Java — <code>fossroot export</code> dumps verified .cer files and a PEM chain to feed whatever needs them.</p></div>
+      </div>
+    </div>
+
+    <h3 class="platforms-title">Platform support</h3>
+    <div class="table-wrap">
+      <table class="platforms">
+        <thead><tr><th scope="col">Platform</th><th scope="col">Trust store</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Windows</td><td><code>CryptoAPI</code> (ROOT/CA, user &amp; machine)</td><td><span class="badge badge-green">Runtime-verified</span></td></tr>
+          <tr><td>Linux</td><td><code>update-ca-certificates</code> (Debian) / <code>update-ca-trust</code> (RHEL)</td><td><span class="badge badge-amber">Implemented — hardware validation pending</span></td></tr>
+          <tr><td>macOS</td><td>Security.framework keychain + trust settings</td><td><span class="badge badge-amber">Implemented — hardware validation pending</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">All three platforms build, test, clippy, and fmt on every push via the CI matrix.</p>
+  </div>
+</section>
+
+<section class="section" id="suite">
+  <div class="container">
+    <p class="eyebrow">The bigger picture</p>
+    <h2>Growing into a CAC/PKI suite.</h2>
+    <p class="section-lede">
+      Browsers deliberately sandbox away from smart cards and the OS trust store, so the hard
+      CAC problems can't be solved in pure JavaScript. Fossroot's native agent bridges the
+      browser to the local machine — and the suite rides on that bridge.
+    </p>
+    <div class="grid grid-3">
+      <div class="card product">
+        <div class="product-head"><h3>Fossroot</h3><span class="badge badge-green">Shipped</span></div>
+        <p>The trust-store manager on this page. One binary, GUI + CLI, pinned-root fail-closed verification.</p>
+      </div>
+      <div class="card product">
+        <div class="product-head"><h3>FossRoot CAC Reset</h3><span class="badge badge-blue">Working</span></div>
+        <p>Chrome/Edge extension that fixes the "restart your browser to reset your CAC" problem — detects the stuck TLS client-cert session and relaunches with your tabs restored.</p>
+      </div>
+      <div class="card product">
+        <div class="product-head"><h3>FossRoot Signer</h3><span class="badge badge-gray">Planned</span></div>
+        <p>Sign a PDF (e.g. a DAF 2096) with your CAC straight from the browser — no Adobe Reader. The PDF signing core already signs real forms in CI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="container cta-center">
+    <h2>Audit it. Build it. Run it.</h2>
+    <p class="section-lede">One <code>cargo build --release</code> from source you can read — or grab it from GitHub.</p>
+    <div class="cta-row cta-row-center">
+      <a class="btn btn-primary" href="https://github.com/danielneustadter/fossroot">Fossroot on GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/danielneustadter/fossroot#usage">Read the docs</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="disclaimer">
+      <strong>Unofficial community tool.</strong> Fossroot is not affiliated with, endorsed by, or
+      supported by the U.S. Department of War, DISA, or any government agency. "InstallRoot" is
+      DISA's product; Fossroot is an independent open-source reimplementation of the same
+      end-user need. Fossroot never ships the certificates it installs — they always come live
+      from DISA.
+    </p>
+    <p class="footer-meta">
+      Dual-licensed <a href="https://github.com/danielneustadter/fossroot/blob/main/LICENSE-MIT">MIT</a> /
+      <a href="https://github.com/danielneustadter/fossroot/blob/main/LICENSE-APACHE">Apache-2.0</a>
+      · <a href="https://github.com/danielneustadter/fossroot">github.com/danielneustadter/fossroot</a>
+    </p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
