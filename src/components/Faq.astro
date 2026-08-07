@@ -1,0 +1,112 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="section section-rule" id="faq">
+  <div class="container">
+    <h2>Questions people actually ask</h2>
+
+    <div class="faq-list">
+      <details>
+        <summary>Is Fossroot official? Is it from DISA or the DoD?</summary>
+        <p>
+          No. Fossroot is an independent, community-built open-source tool. It
+          is not affiliated with, endorsed by, or supported by any government
+          agency. It downloads the official certificates from DISA's own
+          server — but the tool itself is unofficial, and says so.
+        </p>
+      </details>
+
+      <details>
+        <summary>Then why should I trust it with something this sensitive?</summary>
+        <p>
+          Don't trust it — verify it. Every line of code that touches your
+          computer is public, the DoD root fingerprints it verifies against
+          are pinned in that public code, and if any check fails, nothing
+          installs. If you (or your unit's most paranoid engineer) want to go
+          further, you can build it yourself from source with one command and
+          get the same result.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do I need administrator rights?</summary>
+        <p>
+          Not for the normal case. Fossroot installs to your own user's
+          certificate store by default, and Windows shows its own built-in
+          confirmation for each root certificate. Machine-wide install is
+          available but requires an elevated shell — your explicit choice.
+        </p>
+      </details>
+
+      <details>
+        <summary>Windows warned me about an "unrecognized app." Why?</summary>
+        <p>
+          The releases are not yet code-signed, so SmartScreen has no
+          publisher name to show and warns on first run. That's honest of
+          Windows, and we won't talk you past it blindly: verify the SHA-256
+          hash from the Downloads section first — it proves the file is
+          byte-for-byte the one built in public on GitHub. Code signing is on
+          the roadmap.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do I uninstall it?</summary>
+        <p>
+          Run <code>fossroot remove</code> — it deletes exactly the
+          certificates the bundle manages and nothing else. The app itself is
+          a single portable file with no installer, no services, and no
+          config: delete the file and it's gone completely.
+        </p>
+      </details>
+
+      <details>
+        <summary>What about Firefox, WSL, or Java?</summary>
+        <p>
+          Some software keeps its own certificate store.
+          <code>fossroot export</code> writes verified .cer files and a PEM
+          chain you can feed to Firefox profiles, WSL, Java keystores — anything
+          that needs them.
+        </p>
+      </details>
+
+      <details>
+        <summary>My computer can't reach the internet (air-gapped). Can I still use it?</summary>
+        <p>
+          Yes. <code>fossroot status --offline bundle.zip</code> accepts a
+          hand-carried bundle and runs the identical verification pipeline
+          against it — the pinned-root checks don't need a network.
+        </p>
+      </details>
+
+      <details>
+        <summary>I installed the certificates but the site still doesn't work.</summary>
+        <p>
+          Certificates are only one piece of CAC access — card readers,
+          middleware, and browser settings can all get in the way.
+          <code>fossroot status</code> will confirm the certificate side is
+          green; if it is and a site still fails, the problem is likely
+          elsewhere in the chain. <a href={site.contact}>Open an issue</a> and
+          include the status output — it's designed to make these problems
+          diagnosable.
+        </p>
+      </details>
+
+      <details>
+        <summary>What data does Fossroot collect?</summary>
+        <p>
+          None. No telemetry, no analytics, no accounts, no crash reporting.
+          Its only network connection is to DISA's server to fetch the
+          certificate bundle. This website collects nothing either — no
+          analytics, no cookies.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-list { margin-top: 2rem; max-width: 46rem; }
+  .faq-list details p { max-width: none; }
+</style>

@@ -1,0 +1,170 @@
+---
+/**
+ * The signature custom visual: the verification pipeline as semantic HTML on
+ * a connector rail — text wraps, themes adapt, nothing can overlap. The
+ * fail-closed state is a distinct card at the foot of the flow.
+ *
+ * This is the page's one signature motion moment: nodes reveal in sequence
+ * when the diagram scrolls into view, and the final checkmark draws itself.
+ * Gated on html.js (no-JS sees everything) and collapsed by reduced-motion.
+ */
+---
+
+<div class="pipe" id="pipe" aria-label="How Fossroot verifies before it installs">
+  <ol class="pipe-flow" role="list">
+    <li class="node">
+      <span class="node-title">DISA's own server</span>
+      <span class="node-sub mono">dl.dod.cyber.mil</span>
+    </li>
+    <li class="node">
+      <span class="node-title">DISA's signature checked</span>
+      <span class="node-sub">on the bundle's checksum manifest</span>
+    </li>
+    <li class="node node-pinned">
+      <span class="node-title">every chain verified against<br /><em>4 DoD roots pinned in public code</em></span>
+      <span class="node-sub">SHA-256 fingerprints, in the source, auditable</span>
+    </li>
+    <li class="node">
+      <span class="node-title">the exact changes shown to you</span>
+      <span class="node-sub">installed · missing · expired · stale</span>
+    </li>
+    <li class="node">
+      <span class="node-title">you approve</span>
+      <span class="node-sub">nothing runs without an explicit command</span>
+    </li>
+    <li class="node node-ok">
+      <span class="node-title">
+        <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12.5 L9.5 18 L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        installed
+      </span>
+      <span class="node-sub">only what was missing — removable any time</span>
+    </li>
+  </ol>
+  <p class="pipe-fail">
+    <strong>✕&nbsp; any check fails? nothing installs.</strong>
+    One bad signature or checksum rejects the whole bundle — there is no
+    "install anyway."
+  </p>
+</div>
+
+<style>
+  .pipe { width: min(100%, 24rem); }
+
+  .pipe-flow { list-style: none; }
+
+  .node {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--r);
+    padding: 0.7rem 1rem 0.75rem;
+    text-align: center;
+  }
+
+  /* connector rail between nodes: a line ending in a small triangle */
+  .node + .node { margin-top: 1.6rem; }
+  .node + .node::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -1.6rem;
+    height: 1.6rem;
+    width: 1.5px;
+    transform: translateX(-50%);
+    background: var(--ink-faint);
+  }
+  .node + .node::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -0.5rem;
+    transform: translateX(-50%);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--ink-soft);
+  }
+
+  .node-title { display: block; font-weight: 700; font-size: 0.875rem; line-height: 1.35; }
+  .node-title em { font-style: normal; color: var(--verify); }
+  .node-sub { display: block; font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.15rem; }
+  .node-sub.mono { font-family: var(--mono); }
+
+  .node-pinned { border-color: color-mix(in srgb, var(--verify) 45%, var(--ink-faint)); }
+
+  .node-ok {
+    background: var(--verify-soft);
+    border-color: color-mix(in srgb, var(--verify) 45%, var(--ink-faint));
+  }
+  .node-ok .node-title { color: var(--verify); }
+  .check {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.12em;
+    margin-right: 0.15rem;
+  }
+
+  .pipe-fail {
+    margin-top: 1.4rem;
+    border: 1.5px dashed color-mix(in srgb, var(--fail) 55%, var(--paper));
+    border-radius: var(--r);
+    padding: 0.7rem 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    max-width: none;
+  }
+  .pipe-fail strong { display: block; color: var(--fail); }
+
+  /* ---- the reveal (signature moment) ---- */
+  :global(html.js) .node,
+  :global(html.js) .pipe-fail {
+    opacity: 0;
+    translate: 0 10px;
+    transition: opacity 450ms var(--ease), translate 450ms var(--ease);
+  }
+  :global(html.js) .pipe.is-in .node,
+  :global(html.js) .pipe.is-in .pipe-fail {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .pipe.is-in .node:nth-child(2) { transition-delay: 120ms; }
+  .pipe.is-in .node:nth-child(3) { transition-delay: 240ms; }
+  .pipe.is-in .node:nth-child(4) { transition-delay: 360ms; }
+  .pipe.is-in .node:nth-child(5) { transition-delay: 480ms; }
+  .pipe.is-in .node:nth-child(6) { transition-delay: 600ms; }
+  .pipe.is-in .pipe-fail { transition-delay: 900ms; }
+
+  /* the checkmark draws itself once its node has arrived */
+  :global(html.js) .check path {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+  }
+  :global(html.js) .pipe.is-in .check path {
+    animation: draw 500ms var(--ease) 750ms forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+</style>
+
+<script>
+  const pipe = document.getElementById("pipe");
+  if (pipe) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pipe.classList.add("is-in");
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              pipe.classList.add("is-in");
+              io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.25 },
+      );
+      io.observe(pipe);
+    }
+  }
+</script>

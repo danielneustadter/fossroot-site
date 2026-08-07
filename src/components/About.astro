@@ -1,0 +1,34 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="section section-rule" id="about">
+  <div class="container">
+    <h2>Who's behind this</h2>
+    <div class="about-body">
+      <p>
+        Fossroot exists because the tool everyone depended on stopped moving:
+        DISA's InstallRoot is Windows-only, closed source, and frozen at
+        version 5.6 — while military families still need DoD certificates on
+        their personal machines every day, including the Macs InstallRoot
+        never supported.
+      </p>
+      <p>
+        It's built in the open by its maintainers as an independent project.
+        Development, releases, and every discussion happen in public on
+        <a href={site.repo}>GitHub</a> — the commit history is the résumé.
+        Found a problem, have a question, or want to audit something?
+        <a href={site.contact}>Open an issue</a>; they get answered.
+      </p>
+      <p class="small muted">
+        Security reports: please use GitHub's private vulnerability reporting
+        on the repository rather than a public issue.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-body { margin-top: 1.4rem; display: grid; gap: 0.9rem; max-width: 46rem; }
+  .about-body p { color: var(--ink-muted); }
+</style>

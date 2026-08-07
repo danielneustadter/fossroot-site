@@ -1,64 +1,55 @@
 # fossroot-site
 
-Marketing / demo site for [Fossroot](https://github.com/danielneustadter/fossroot) —
+Marketing / trust site for [Fossroot](https://github.com/danielneustadter/fossroot) —
 the open-source, cross-platform replacement for DISA InstallRoot.
 
-Zero-build static site: plain HTML + CSS + a small vanilla-JS terminal animation.
-No framework, no dependencies, no build step. Designed for Cloudflare Pages.
+Astro 6, fully static, hand-authored tokens-first CSS ("civic paper" design system —
+see `docs/redesign/`). Client JS is limited to four small things: the theme toggle,
+the OS-detected download button, copy-hash buttons, and the animated terminal replay.
+The page is fully usable with JS disabled.
 
 ![Fossroot site hero](docs/hero.png)
 
-## What's on the page
-
-- **Animated terminal** replaying a real `fossroot status` run (fetch → verify → diff)
-- **InstallRoot vs Fossroot** comparison table
-- **Trust model walkthrough** — never ships certs, pinned-root CMS verification, fail-closed —
-  including the actual SHA-256 pins from
-  [`verify.rs`](https://github.com/danielneustadter/fossroot/blob/main/crates/fossroot-core/src/verify.rs)
-- **Real screenshots** of the GUI and CLI (copied from the fossroot repo's `docs/`)
-- **CLI reference**, platform-support matrix, and the wider CAC/PKI suite roadmap
-- Unofficial-tool disclaimer in the footer
-
-<details>
-<summary>Full-page screenshot</summary>
-
-![Full page](docs/full.png)
-
-</details>
-
-## Local development
+## Develop
 
 ```bash
-python -m http.server 4337 --directory .
+pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # static output in dist/
+pnpm assets     # regenerate favicons + OG card into public/
 ```
 
-Then open http://localhost:4337. There is nothing to install or build.
+## Updating for a new Fossroot release
+
+Everything the page claims about releases lives in **`src/data/site.ts`** — version,
+dates, download URLs, sizes, and SHA-256 hashes (copy them from the release's own
+checksum files; never retype). When macOS ships a validated binary, fill in its row
+and drop the "no download yet" state; the platform-status badges in the Engineers
+section live in `src/components/Engineers.astro`.
 
 ## Deploying to Cloudflare Pages
 
-1. Push this repo to GitHub and connect it in **Cloudflare Dashboard → Workers & Pages →
-   Create → Pages → Connect to Git**.
-2. Build settings:
-   - **Framework preset:** None
-   - **Build command:** *(leave empty)*
-   - **Build output directory:** `/`
-3. Add the custom domain (`fossroot.com`) under the project's **Custom domains** tab.
-
-The [`_headers`](_headers) file sets a strict Content-Security-Policy and the usual
-security headers — Cloudflare Pages picks it up automatically.
+- **Framework preset:** Astro · **Build command:** `pnpm build` ·
+  **Output directory:** `dist`
+- Custom domain: `fossroot.com`
+- `public/_headers` carries the strict Content-Security-Policy and security headers;
+  the site loads nothing from third parties (fonts are self-hosted) and has no
+  analytics or cookies.
 
 ## Structure
 
 ```
-index.html      the whole site (single page)
-styles.css      dark theme, no framework
-app.js          typed-terminal animation (respects prefers-reduced-motion)
-_headers        Cloudflare Pages security headers (CSP, XFO, etc.)
-assets/         GUI + CLI screenshots from the fossroot repo
-favicon.svg     shield mark
-docs/           README screenshots
+src/data/site.ts        release facts, pins, URLs — the only file a release touches
+src/styles/global.css   design tokens + base styles
+src/layouts/Layout.astro
+src/components/         Nav · Hero · How · Pipeline (SVG) · Downloads · Safety ·
+                        Compare · Engineers · Faq · About · Footer · Mark
+src/pages/index.astro   single page; robots.txt.ts generates robots + sitemap link
+public/                 _headers, theme.js, favicons, OG card, screenshots
+scripts/build-assets.mjs  favicon set + OG card generator (sharp)
+docs/redesign/          design system, briefs, changelog
 ```
 
-> **Note:** Fossroot is an unofficial community tool, not affiliated with, endorsed by, or
-> supported by the U.S. Department of War, DISA, or any government agency. The site's footer
-> carries the same disclaimer.
+> **Note:** Fossroot is an unofficial community tool, not affiliated with, endorsed
+> by, or supported by the U.S. Department of War, DISA, or any government agency.
+> The site's footer carries the same disclaimer.
