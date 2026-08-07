@@ -1,0 +1,132 @@
+---
+import { pins, verifyRsUrl } from "../data/site";
+---
+
+<section class="section section-rule" id="safe">
+  <div class="container">
+    <h2>Is this safe to run?</h2>
+    <p class="lede">
+      Fair question — installing certificates is one of the highest-trust things
+      you can do on a computer, and you should be suspicious of any tool that
+      asks to. Here is exactly where you'd want the catch to be, and why it
+      isn't there.
+    </p>
+
+    <dl class="answers">
+      <div class="answer">
+        <dt>It never ships certificates of its own.</dt>
+        <dd>
+          The certificates always come live from DISA's own server — the same
+          source InstallRoot used. Fossroot is just the courier that checks the
+          seal. There is nothing bundled inside it to sneak onto your machine.
+        </dd>
+      </div>
+      <div class="answer">
+        <dt>It sounds like it needs administrator rights. It doesn't.</dt>
+        <dd>
+          By default it installs to your own user's certificate store, no admin
+          prompt involved — and on Windows, the operating system still shows
+          its own confirmation for every root certificate. Machine-wide install
+          exists, but you have to ask for it from an elevated shell, like
+          anything else.
+        </dd>
+      </div>
+      <div class="answer">
+        <dt>Nothing phones home.</dt>
+        <dd>
+          No telemetry, no analytics, no account, no auto-update service. The
+          only network connection it makes is to DISA's distribution server to
+          fetch the bundle. This website has no analytics or cookies either.
+        </dd>
+      </div>
+      <div class="answer">
+        <dt>You can undo everything.</dt>
+        <dd>
+          <code>fossroot remove</code> deletes exactly the certificates the
+          bundle manages — nothing else. The app itself is a single portable
+          file: no installer, no services, no leftover config. Delete it and
+          it's gone.
+        </dd>
+      </div>
+      <div class="answer">
+        <dt>It's unofficial on purpose.</dt>
+        <dd>
+          Fossroot is not a government product, and it doesn't pretend to be.
+          That's the point: because it's independent and open source, you — or
+          anyone you trust — can read every line that touches your computer,
+          and build it yourself from that same code.
+        </dd>
+      </div>
+    </dl>
+
+    <div class="technical">
+      <h3>For the skeptical: the verification model</h3>
+      <p class="muted">
+        You shouldn't blindly trust <em>any</em> third-party certificate
+        installer, including this one. So Fossroot is built to need as little
+        trust as possible. The bundle's signed checksum manifest is verified
+        back to DoD root certificates whose SHA-256 fingerprints are pinned in
+        the source code. Every certificate in the bundle must then chain — with
+        real RSA and ECDSA signature verification — to one of those pinned
+        roots, or the entire bundle is rejected. One bad signature and nothing
+        installs: it fails closed.
+      </p>
+
+      <div class="pins">
+        <div class="pins-head">
+          <span class="pins-title">The four pinned anchors — every verification path ends here</span>
+          <a class="small" href={verifyRsUrl}>crates/fossroot-core/src/verify.rs →</a>
+        </div>
+        <ul class="pins-body" role="list">
+          {
+            pins.map((p) => (
+              <li>
+                <span class="pin-name">{p.name}</span>
+                <span class="hash">{p.sha256}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="pins-note small">
+          DISA signs every bundle group's manifest with a DoD PKE credential,
+          so these four anchors transitively verify the DoD, ECA, JITC, and WCF
+          bundles. Each embedded anchor is checked against its pin at load.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .answers { margin-top: 2.2rem; display: grid; gap: 1.6rem; max-width: 46rem; }
+  .answer dt { font-weight: 700; font-size: 1.0625rem; }
+  .answer dd { color: var(--ink-muted); font-size: 0.9375rem; margin-top: 0.35rem; }
+
+  .technical { margin-top: 3.2rem; }
+  .technical > p { margin-top: 1rem; font-size: 0.9375rem; }
+
+  .pins {
+    margin-top: 1.6rem;
+    background: var(--card);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .pins-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .pins-title { font-size: 0.8125rem; font-weight: 700; color: var(--ink-soft); }
+  .pins-body { list-style: none; padding: 0.9rem 1.1rem; display: grid; gap: 0.45rem; }
+  .pins-body li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.8rem; align-items: baseline; }
+  .pin-name { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--verify); white-space: nowrap; }
+  .pins-note { color: var(--ink-soft); padding: 0 1.1rem 1rem; max-width: none; }
+  @media (max-width: 560px) {
+    .pins-body li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+</style>

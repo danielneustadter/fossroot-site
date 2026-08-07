@@ -1,0 +1,252 @@
+/*
+  fossroot.com — civic paper.
+  Tokens are the source of truth (docs/redesign/01-design-system.md).
+  Light is the identity; dark is a faithful translation, not a second brand.
+*/
+
+:root {
+  --paper: #fbfaf7;
+  --ink: #1a1d21;
+  --card: #ffffff;
+
+  /* Ink ramp — 5 structural steps (arlan-vault note #4), values derived from
+     --ink and verified against --paper: body 15.5:1 · muted 7.0:1 · soft 5.0:1 */
+  --ink-muted: color-mix(in srgb, var(--ink) 74%, var(--paper));
+  --ink-soft: color-mix(in srgb, var(--ink) 64%, var(--paper));
+  --ink-faint: color-mix(in srgb, var(--ink) 14%, var(--paper));
+  --ink-line: color-mix(in srgb, var(--ink) 8%, var(--paper));
+
+  /* The one earned color: verification green. Appears only where something
+     was actually verified, plus the primary action that leads there. */
+  --verify: #1a7f37;
+  --verify-soft: color-mix(in srgb, var(--verify) 8%, var(--paper));
+  --warn: #8a5c00;
+  --warn-soft: color-mix(in srgb, var(--warn) 8%, var(--paper));
+  --fail: #c0392f;
+
+  /* Warm-tinted blacks (arlan's blue-tinted ring, re-aimed at warm paper) */
+  --ring: 0 0 0 1px rgba(40, 34, 28, 0.08), 0 1px 3px rgba(40, 34, 28, 0.09);
+  --ring-deep: 0 0 0 1px rgba(40, 34, 28, 0.08), 0 14px 36px rgba(40, 34, 28, 0.12);
+
+  --r: 6px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur: 200ms;
+
+  --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --paper: #14171a;
+  --ink: #e9ebe6;
+  --card: #1b1f24;
+  --verify: #3fb950;
+  --warn: #d29922;
+  --fail: #f85149;
+  --ring: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.55);
+  --ring-deep: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 14px 36px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+::selection { background: color-mix(in srgb, var(--verify) 22%, var(--paper)); }
+
+/* ---------- type ---------- */
+
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.015em; font-weight: 700; }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: 1.0625rem; }
+
+p { max-width: 46rem; }
+
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-faint); text-underline-offset: 0.18em; transition: text-decoration-color var(--dur) var(--ease); }
+a:hover { text-decoration-color: var(--ink-soft); }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--ink-line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.muted { color: var(--ink-muted); }
+.small { font-size: 0.875rem; }
+
+/* ---------- layout ---------- */
+
+.container { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+.section > .container > h2 { max-width: 40rem; }
+.section-rule { border-top: 1px solid var(--ink-line); }
+
+.lede { color: var(--ink-muted); margin-top: 1rem; }
+
+/* ---------- buttons (flat; no scale, no lift — each control animates only
+   its own look on hover/press) ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.btn-primary { background: var(--verify); color: #ffffff; }
+.btn-primary:hover { background: color-mix(in srgb, var(--verify) 88%, var(--ink)); }
+html[data-theme="dark"] .btn-primary { color: #0c130d; }
+.btn-quiet { border-color: var(--ink-faint); color: var(--ink); background: transparent; }
+.btn-quiet:hover { border-color: var(--ink-soft); background: var(--card); }
+.btn-sm { padding: 0.38rem 0.85rem; font-size: 0.875rem; }
+
+/* ---------- badges ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-verify { background: var(--verify-soft); color: var(--verify); }
+.badge-warn { background: var(--warn-soft); color: var(--warn); }
+.badge-plain { background: var(--ink-line); color: var(--ink-muted); }
+
+/* ---------- copy control (arlan CopyButton: no icon, the word is the
+   affordance; confirmation is a text swap to verify-green, not a toast) ---------- */
+
+.copy {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--card);
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--r);
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.copy:hover { color: var(--ink); border-color: var(--ink-soft); }
+.copy[data-copied] { color: var(--verify); border-color: var(--verify); }
+.copy[hidden] { display: none; }
+
+/* ---------- mono blocks ---------- */
+
+.hash {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  word-break: break-all;
+  color: var(--ink-muted);
+}
+
+pre {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* ---------- tables ---------- */
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--ink-faint); border-radius: var(--r); background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+th, td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ink-line); }
+thead th { font-size: 0.8125rem; color: var(--ink-soft); font-weight: 700; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+tbody th { font-weight: 700; white-space: nowrap; }
+td { color: var(--ink-muted); }
+
+.mark-yes { color: var(--verify); font-weight: 700; }
+.mark-no { color: var(--fail); font-weight: 700; }
+
+/* ---------- details / FAQ ---------- */
+
+details { border-top: 1px solid var(--ink-line); }
+details:last-of-type { border-bottom: 1px solid var(--ink-line); }
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.9rem 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--ink-soft); font-weight: 400; flex-shrink: 0; }
+details[open] summary::after { content: "–"; }
+details > *:not(summary) { padding-bottom: 1rem; }
+details p { color: var(--ink-muted); font-size: 0.9375rem; }
+details p + p { margin-top: 0.6rem; }
+
+/* ---------- screenshots ---------- */
+
+.shot img { border-radius: var(--r); box-shadow: var(--ring-deep); }
+.shot figcaption { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.8rem; max-width: 44rem; }
+
+/* ---------- a11y ---------- */
+
+:focus-visible { outline: 2px solid var(--verify); outline-offset: 2px; border-radius: 2px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--card); padding: 0.6rem 1rem; border-radius: 0 0 var(--r) 0;
+}
+.skip-link:focus { left: 0; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
