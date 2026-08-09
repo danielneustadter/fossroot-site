@@ -1,0 +1,139 @@
+---
+import { release } from "../data/site";
+const date = new Date(release.date + "T00:00:00Z").toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<section class="section section-rule" id="downloads">
+  <div class="container">
+    <h2>Downloads</h2>
+    <p class="lede">
+      Version {release.version}, released {date}. Built in public on GitHub —
+      every file below links straight to the
+      <a href={release.url}>release page</a>, and the hashes are copied from the
+      checksum files published with it.
+    </p>
+
+    <div class="dl-list" role="list">
+      {
+        release.downloads.map((d) => (
+          <div class="dl-row" role="listitem">
+            <div class="dl-head">
+              <h3>{d.os}</h3>
+              {d.signing.state === "unsigned" && (
+                <span class="badge badge-warn">not yet code-signed</span>
+              )}
+              {d.validated && (
+                <span class="badge badge-verify">runtime-verified</span>
+              )}
+              {!d.href && (
+                <span class="badge badge-plain">no download yet</span>
+              )}
+            </div>
+
+            {d.href ? (
+              <>
+                <div class="dl-action">
+                  <a class="btn btn-primary btn-sm" href={d.href} aria-label={`Download ${d.file} for ${d.os}`}>
+                    Download <code class="dl-file">{d.file}</code>
+                  </a>
+                  <span class="small muted">{d.size}</span>
+                  {d.alternates?.map((alt) => (
+                    <a class="small alt-link" href={alt.href}>{alt.label}</a>
+                  ))}
+                </div>
+                <div class="dl-hash">
+                  <span class="hash-label small">SHA-256</span>
+                  <span class="hash">{d.sha256}</span>
+                  <button class="copy" type="button" data-copy={d.sha256} hidden>Copy</button>
+                </div>
+                <p class="dl-note small">{d.signing.note}</p>
+              </>
+            ) : (
+              <p class="dl-note small">{d.note}</p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="verify-how">
+      <h3>Check what you downloaded</h3>
+      <p class="small muted">
+        Before running the file, you can confirm it is byte-for-byte the one the
+        release published. Open a terminal in your download folder:
+      </p>
+      <pre><code><span class="dim"># Windows (PowerShell or Command Prompt)</span>
+certutil -hashfile fossroot.exe SHA256
+
+<span class="dim"># Linux</span>
+sha256sum fossroot_0.2.0-1_amd64.deb</code></pre>
+      <p class="small muted">
+        The output should match the SHA-256 shown above exactly. If it doesn't,
+        delete the file.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dl-list { margin-top: 2rem; border-top: 1px solid var(--ink-line); }
+  .dl-row { padding: 1.4rem 0; border-bottom: 1px solid var(--ink-line); }
+  .dl-head { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+  .dl-head h3 { font-size: 1.125rem; }
+  .dl-action {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+  .dl-file { background: none; padding: 0; font-size: 0.85em; color: inherit; }
+  .alt-link { color: var(--ink-muted); }
+  .dl-hash {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.7rem;
+  }
+  .hash-label { color: var(--ink-soft); font-weight: 700; }
+  .dl-note { color: var(--ink-soft); margin-top: 0.6rem; max-width: 44rem; }
+  .verify-how { margin-top: 2.2rem; max-width: 44rem; }
+  .verify-how pre {
+    margin-top: 0.8rem;
+    background: var(--card);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--r);
+    padding: 0.9rem 1.1rem;
+  }
+  .verify-how p + p, .verify-how pre + p { margin-top: 0.7rem; }
+  .dim { color: var(--ink-soft); }
+</style>
+
+<script>
+  // Copy control: the word is the affordance; confirmation is a text swap,
+  // not a toast. Buttons stay hidden unless a clipboard actually exists.
+  if (navigator.clipboard) {
+    document.querySelectorAll<HTMLButtonElement>(".copy[data-copy]").forEach((btn) => {
+      btn.hidden = false;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+          btn.dataset.copied = "";
+          btn.textContent = "Copied";
+          setTimeout(() => {
+            delete btn.dataset.copied;
+            btn.textContent = "Copy";
+          }, 1600);
+        } catch {
+          /* clipboard denied: the hash is selectable text right next to it */
+        }
+      });
+    });
+  }
+</script>

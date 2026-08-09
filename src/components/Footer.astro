@@ -1,0 +1,33 @@
+---
+import { site } from "../data/site";
+---
+
+<footer class="footer">
+  <div class="container">
+    <p class="disclaimer small">
+      <strong>Unofficial community tool.</strong> Fossroot is not affiliated
+      with, endorsed by, or supported by the U.S. Department of War, DISA, or
+      any government agency. "InstallRoot" is DISA's product; Fossroot is an
+      independent open-source reimplementation of the same end-user need.
+      Fossroot never ships the certificates it installs — they always come
+      live from DISA.
+    </p>
+    <p class="footer-meta small">
+      Dual-licensed
+      <a href="https://github.com/danielneustadter/fossroot/blob/main/LICENSE-MIT">MIT</a> /
+      <a href="https://github.com/danielneustadter/fossroot/blob/main/LICENSE-APACHE">Apache-2.0</a>
+      · <a href={site.repo}>github.com/danielneustadter/fossroot</a>
+    </p>
+    <p class="footer-meta small">
+      This site loads nothing from third parties, sets a strict
+      Content-Security-Policy, and has no analytics or cookies.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--ink-line); padding: 2.5rem 0 3rem; }
+  .disclaimer { color: var(--ink-soft); max-width: 56rem; }
+  .footer-meta { color: var(--ink-soft); margin-top: 0.9rem; }
+  .footer-meta a { color: inherit; }
+</style>

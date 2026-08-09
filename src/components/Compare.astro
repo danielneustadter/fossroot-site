@@ -1,0 +1,62 @@
+---
+---
+
+<section class="section section-rule" id="compare">
+  <div class="container">
+    <h2>InstallRoot got you on DoD sites. It also stopped moving.</h2>
+    <p class="lede">
+      DISA's InstallRoot did this job for years — but it is Windows-only,
+      closed source, and frozen at version 5.6 since 2024. Fossroot is an
+      independent, open-source replacement for the same everyday need.
+    </p>
+
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Category</span></th>
+            <th scope="col">DISA InstallRoot 5.6</th>
+            <th scope="col">Fossroot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Platforms</th>
+            <td><span class="mark-no">✕</span> Windows only</td>
+            <td><span class="mark-yes">✓</span> Windows, macOS, Linux</td>
+          </tr>
+          <tr>
+            <th scope="row">Source code</th>
+            <td><span class="mark-no">✕</span> Closed — you can't inspect what it does to your trust store</td>
+            <td><span class="mark-yes">✓</span> 100% public, MIT / Apache-2.0, in memory-safe Rust</td>
+          </tr>
+          <tr>
+            <th scope="row">Maintenance</th>
+            <td><span class="mark-no">✕</span> Frozen at v5.6 (2024)</td>
+            <td><span class="mark-yes">✓</span> Actively developed in the open</td>
+          </tr>
+          <tr>
+            <th scope="row">Footprint</th>
+            <td>Windows installer</td>
+            <td><span class="mark-yes">✓</span> One portable file — no installer, no services, no telemetry</td>
+          </tr>
+          <tr>
+            <th scope="row">Verification</th>
+            <td>Opaque</td>
+            <td><span class="mark-yes">✓</span> Signed manifest + every chain verified against pinned DoD roots — fail-closed</td>
+          </tr>
+          <tr>
+            <th scope="row">Uninstall</th>
+            <td>—</td>
+            <td><span class="mark-yes">✓</span> Removes exactly what the bundle manages; delete the file and it's gone</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .table-wrap { margin-top: 2rem; }
+  .compare td:last-child { color: var(--ink); }
+</style>

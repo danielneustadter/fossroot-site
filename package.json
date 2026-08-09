@@ -1,0 +1,19 @@
+{
+  "name": "fossroot-site",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.18.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "assets": "node scripts/build-assets.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.7.2",
+    "@fontsource/public-sans": "^5.2.5",
+    "astro": "^6.1.10",
+    "sharp": "^0.34.5"
+  }
+}
