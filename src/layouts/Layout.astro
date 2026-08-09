@@ -1,0 +1,51 @@
+---
+import "@fontsource/public-sans/latin-400.css";
+import "@fontsource/public-sans/latin-400-italic.css";
+import "@fontsource/public-sans/latin-700.css";
+import "../styles/global.css";
+import { site, release } from "../data/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Fossroot",
+  operatingSystem: "Windows, macOS, Linux",
+  applicationCategory: "SecurityApplication",
+  softwareVersion: release.version,
+  license: "https://spdx.org/licenses/Apache-2.0.html",
+  isAccessibleForFree: true,
+  downloadUrl: release.url,
+  description: site.description,
+  url: site.url,
+  sameAs: [site.repo],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="canonical" href={site.url + "/"} />
+    <meta property="og:title" content="Fossroot — the open-source replacement for DISA InstallRoot" />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={site.url + "/"} />
+    <meta property="og:image" content={site.url + "/og.png"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={site.url + "/og.png"} />
+    <meta name="theme-color" content="#fbfaf7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script src="/theme.js" is:inline></script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

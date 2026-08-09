@@ -1,0 +1,29 @@
+---
+/** The fossroot mark: shield outline in ink (currentColor), check in verify-green. */
+const { size = "1.5rem" } = Astro.props;
+---
+
+<svg
+  class="mark"
+  viewBox="0 0 64 64"
+  aria-hidden="true"
+  style={`width:${size};height:${size}`}
+>
+  <path
+    d="M32 4 L56 12 V30 C56 45 46 55 32 60 C18 55 8 45 8 30 V12 Z"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="4.5"
+    stroke-linejoin="round"></path>
+  <path
+    d="M20 32 L28 40 L44 24"
+    fill="none"
+    stroke="var(--verify)"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+</svg>
+
+<style>
+  .mark { flex-shrink: 0; }
+</style>
