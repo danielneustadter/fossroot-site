@@ -8,7 +8,7 @@
       Run <code>fossroot</code> with no arguments and you get a native GUI
       (pure Rust, no WebView). Pass arguments and it's a CLI for scripts and
       CI. Same verification engine either way. Below is a real
-      <code>fossroot status</code> run — read-only: fetch, verify, diff.
+      <code>fossroot status</code> run. It is read-only: fetch, verify, diff.
     </p>
 
     <div class="terminal" id="terminal" aria-label="Fossroot CLI demo">
@@ -72,7 +72,7 @@ fossroot --group eca status</pre>
     </div>
     <p class="small muted table-note">
       All three platforms build, test, clippy, and fmt on every push via the CI
-      matrix. <code>fossroot status --json</code> is script-friendly — drop it
+      matrix. <code>fossroot status --json</code> is script-friendly, so you can drop it
       in a login script or a compliance check.
     </p>
   </div>
@@ -112,7 +112,7 @@ fossroot --group eca status</pre>
   .t-cursor { color: #3fb950; animation: blink 1s step-end infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  /* Terminal content colors — the shot is genuinely dark in both themes;
+  /* Terminal content colors: the shot is genuinely dark in both themes;
      it sits on the paper as an object, framed and shadowed. */
   .terminal :global(.t-green) { color: #3fb950; }
   .terminal :global(.t-orange) { color: #d29922; }
@@ -147,7 +147,7 @@ fossroot --group eca status</pre>
     '<span class="t-dim">Fetching DoD PKI bundle from https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_DoD.zip ...</span>',
     "Bundle:    DoD PKI v5.14 (49 certificates)",
     'Zip SHA-256: <span class="t-dim">32595adbe752df5823cedd2c6a4f206c07fcc3c1520fb831015204e9fbb75711</span>',
-    'Manifest:  <span class="t-green">SIGNED</span> — DoD PKE credential, chain verified to <span class="t-green">pinned DoD root</span>',
+    'Manifest:  <span class="t-green">SIGNED</span> by DoD PKE credential, chain verified to <span class="t-green">pinned DoD root</span>',
     'Chains:    <span class="t-green">all 49 certificates verify to pinned roots</span> (DoD Root CA 4, DoD Root CA 5, DoD Root CA 3, DoD Root CA 6)',
     "",
     'Effective trust: <span class="t-orange">44/45</span> DoD CAs usable on this machine',

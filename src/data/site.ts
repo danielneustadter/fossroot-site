@@ -1,5 +1,5 @@
 /**
- * Site-wide facts. Everything the page claims about releases lives here —
+ * Site-wide facts. Everything the page claims about releases lives here:
  * update this file (only) when a new release ships. Hashes come from the
  * release's own .sha256 / SHA256SUMS assets; never retype them by hand,
  * copy-paste from the published files.
@@ -7,9 +7,9 @@
 
 export const site = {
   url: "https://fossroot.com",
-  title: "Fossroot — install DoD certificates on your own computer",
+  title: "Fossroot: install DoD certificates on your own computer",
   description:
-    "Fossroot is a free, open-source replacement for DISA InstallRoot. It installs the DoD certificates your personal Windows, Mac, or Linux computer needs to reach military websites — fetched live from DISA and verified against roots pinned in public source code.",
+    "Fossroot is a free, open-source replacement for DISA InstallRoot. It installs the DoD certificates your personal Windows, Mac, or Linux computer needs to reach military websites, fetched live from DISA and verified against roots pinned in public source code.",
   repo: "https://github.com/danielneustadter/fossroot",
   // Contact is GitHub issues until a domain mailbox exists (see docs/redesign/02-trust-engineering.md).
   contact: "https://github.com/danielneustadter/fossroot/issues",
@@ -46,7 +46,7 @@ export const release = {
       sha256: "4b0c0126ffc287fc545d3bac97918018f2e884adf6ab534caf4fb22cde84df71",
       signing: {
         state: "unsigned",
-        note: "Not yet code-signed — Windows SmartScreen will warn on first run. Verify the SHA-256 above instead, or build from source.",
+        note: "Not yet code-signed, so Windows SmartScreen will warn on first run. Verify the SHA-256 above instead, or build from source.",
       },
     },
     {
@@ -57,7 +57,7 @@ export const release = {
       sha256: null,
       signing: { state: "none", note: "" },
       validated: true,
-      note: "macOS support is validated on real hardware (Apple Silicon — full install, status, and remove roundtrip, PR #1). A prebuilt, notarized download isn't published yet; until it is, build from source with one command: cargo build --release.",
+      note: "macOS support is validated on real hardware (Apple Silicon: full install, status, and remove roundtrip, PR #1). A prebuilt, notarized download isn't published yet; until it is, build from source with one command: cargo build --release.",
     },
     {
       os: "Linux",

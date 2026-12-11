@@ -1,5 +1,5 @@
 /*
-  fossroot.com — civic paper.
+  fossroot.com: civic paper.
   Tokens are the source of truth (docs/redesign/01-design-system.md).
   Light is the identity; dark is a faithful translation, not a second brand.
 */
@@ -9,7 +9,7 @@
   --ink: #1a1d21;
   --card: #ffffff;
 
-  /* Ink ramp — 5 structural steps (arlan-vault note #4), values derived from
+  /* Ink ramp: 5 structural steps (arlan-vault note #4), values derived from
      --ink and verified against --paper: body 15.5:1 · muted 7.0:1 · soft 5.0:1 */
   --ink-muted: color-mix(in srgb, var(--ink) 74%, var(--paper));
   --ink-soft: color-mix(in srgb, var(--ink) 64%, var(--paper));
@@ -105,7 +105,7 @@ code {
 
 .lede { color: var(--ink-muted); margin-top: 1rem; }
 
-/* ---------- buttons (flat; no scale, no lift — each control animates only
+/* ---------- buttons (flat; no scale, no lift; each control animates only
    its own look on hover/press) ---------- */
 
 .btn {
@@ -215,7 +215,7 @@ summary {
 }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--ink-soft); font-weight: 400; flex-shrink: 0; }
-details[open] summary::after { content: "–"; }
+details[open] summary::after { content: "\2212"; }
 details > *:not(summary) { padding-bottom: 1rem; }
 details p { color: var(--ink-muted); font-size: 0.9375rem; }
 details p + p { margin-top: 0.6rem; }
