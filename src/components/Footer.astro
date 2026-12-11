@@ -18,6 +18,19 @@ import { site } from "../data/site";
       <a href="https://github.com/danielneustadter/fossroot/blob/main/LICENSE-APACHE">Apache-2.0</a>
       · <a href={site.repo}>github.com/danielneustadter/fossroot</a>
     </p>
+    <div class="footer-dev">
+      <a href="https://danielneustadter.com" class="footer-dev-photo">
+        <img src="/assets/daniel-neustadter.jpg" width="48" height="48" alt="Daniel Neustadter" loading="lazy" decoding="async" />
+      </a>
+      <p class="small">
+        Built and maintained by <a href="https://danielneustadter.com">Daniel Neustadter</a>
+        · <a href="https://github.com/danielneustadter">GitHub</a>
+        · <a href="https://danielneustadter.com">danielneustadter.com</a><br />
+        <strong>Recommended companion:</strong>
+        <a href="https://militarysmartcards.com">MilitarySmartCards.com</a>,
+        the free CAC setup guide for readers, browsers and troubleshooting.
+      </p>
+    </div>
     <p class="footer-meta small">
       This site loads nothing from third parties, sets a strict
       Content-Security-Policy, and has no analytics or cookies.
@@ -30,4 +43,8 @@ import { site } from "../data/site";
   .disclaimer { color: var(--ink-soft); max-width: 56rem; }
   .footer-meta { color: var(--ink-soft); margin-top: 0.9rem; }
   .footer-meta a { color: inherit; }
+  .footer-dev { display: flex; align-items: center; gap: 0.85rem; margin-top: 1.2rem; color: var(--ink-muted); }
+  .footer-dev-photo { flex: none; line-height: 0; border-radius: 50%; }
+  .footer-dev img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 2px var(--ink-line); }
+  .footer-dev a { color: var(--ink); }
 </style>
