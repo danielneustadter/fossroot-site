@@ -5,7 +5,7 @@ import Pipeline from "./Pipeline.astro";
 <section class="section section-rule" id="how">
   <div class="container how-grid">
     <div class="how-text">
-      <h2>What it does — and what it will never do</h2>
+      <h2>What it does, and what it will never do</h2>
       <p class="lede">
         It sounds like installing government certificates should be complicated.
         The whole job is three steps, and you're in charge of the last one.
@@ -15,7 +15,7 @@ import Pipeline from "./Pipeline.astro";
           <h3>It fetches the official bundle.</h3>
           <p>
             Fossroot downloads DoD certificates from DISA's own distribution
-            server — the same place InstallRoot got them. It never ships
+            server, the same place InstallRoot got them. It never ships
             certificates of its own, so there's nothing hidden inside to trust.
           </p>
         </li>
@@ -24,7 +24,7 @@ import Pipeline from "./Pipeline.astro";
           <p>
             The bundle's signature and every certificate are checked against
             four DoD root fingerprints written into Fossroot's public source
-            code — not a config file someone could swap. If a single check
+            code, not a config file someone could swap. If a single check
             fails, the whole bundle is rejected and nothing installs.
           </p>
         </li>
@@ -33,7 +33,7 @@ import Pipeline from "./Pipeline.astro";
           <p>
             You see exactly which certificates are missing, expired, or stale
             before anything touches your computer. Installing is a separate,
-            explicit step — and <code>fossroot remove</code> undoes it
+            explicit step, and <code>fossroot remove</code> undoes it
             completely.
           </p>
         </li>

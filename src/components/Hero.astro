@@ -9,7 +9,7 @@ const linux = release.downloads.find((d) => d.os === "Linux")!;
     <h1>Use military websites<br />from your own computer.</h1>
     <p class="lede">
       DoD sites like OWA, myPay, and MilConnect need certificates your personal
-      computer doesn't have. Fossroot installs them — the same certificates
+      computer doesn't have. Fossroot installs them: the same certificates
       DISA's InstallRoot handled, on Windows, Mac, and Linux, with every step
       verified and shown to you before anything changes.
     </p>
@@ -39,7 +39,7 @@ const linux = release.downloads.find((d) => d.os === "Linux")!;
       />
       <figcaption>
         Fossroot after a check: the bundle's signature verified, and an exact
-        list of what's installed, missing, or expired — nothing changes until
+        list of what's installed, missing, or expired. Nothing changes until
         you say so.
       </figcaption>
     </figure>
@@ -84,7 +84,7 @@ const linux = release.downloads.find((d) => d.os === "Linux")!;
       btn.href = btn.dataset.winHref;
       btn.textContent = btn.dataset.winLabel ?? btn.textContent;
     } else if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
-      // Several package formats — keep pointing at the section, name the OS.
+      // Several package formats: keep pointing at the section, name the OS.
       btn.textContent = btn.dataset.linuxLabel ?? btn.textContent;
     }
     // macOS and everything else keep "Download Fossroot" → #downloads,

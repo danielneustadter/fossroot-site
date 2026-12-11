@@ -6,7 +6,7 @@
   "packageManager": "pnpm@11.18.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/check-dashes.mjs && astro build",
     "preview": "astro preview",
     "assets": "node scripts/build-assets.mjs"
   },

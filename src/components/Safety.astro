@@ -6,7 +6,7 @@ import { pins, verifyRsUrl } from "../data/site";
   <div class="container">
     <h2>Is this safe to run?</h2>
     <p class="lede">
-      Fair question — installing certificates is one of the highest-trust things
+      Fair question. Installing certificates is one of the highest-trust things
       you can do on a computer, and you should be suspicious of any tool that
       asks to. Here is exactly where you'd want the catch to be, and why it
       isn't there.
@@ -16,7 +16,7 @@ import { pins, verifyRsUrl } from "../data/site";
       <div class="answer">
         <dt>It never ships certificates of its own.</dt>
         <dd>
-          The certificates always come live from DISA's own server — the same
+          The certificates always come live from DISA's own server, the same
           source InstallRoot used. Fossroot is just the courier that checks the
           seal. There is nothing bundled inside it to sneak onto your machine.
         </dd>
@@ -25,7 +25,7 @@ import { pins, verifyRsUrl } from "../data/site";
         <dt>It sounds like it needs administrator rights. It doesn't.</dt>
         <dd>
           By default it installs to your own user's certificate store, no admin
-          prompt involved — and on Windows, the operating system still shows
+          prompt involved, and on Windows, the operating system still shows
           its own confirmation for every root certificate. Machine-wide install
           exists, but you have to ask for it from an elevated shell, like
           anything else.
@@ -43,7 +43,7 @@ import { pins, verifyRsUrl } from "../data/site";
         <dt>You can undo everything.</dt>
         <dd>
           <code>fossroot remove</code> deletes exactly the certificates the
-          bundle manages — nothing else. The app itself is a single portable
+          bundle manages and nothing else. The app itself is a single portable
           file: no installer, no services, no leftover config. Delete it and
           it's gone.
         </dd>
@@ -52,8 +52,8 @@ import { pins, verifyRsUrl } from "../data/site";
         <dt>It's unofficial on purpose.</dt>
         <dd>
           Fossroot is not a government product, and it doesn't pretend to be.
-          That's the point: because it's independent and open source, you — or
-          anyone you trust — can read every line that touches your computer,
+          That's the point: because it's independent and open source, you (or
+          anyone you trust) can read every line that touches your computer,
           and build it yourself from that same code.
         </dd>
       </div>
@@ -66,15 +66,15 @@ import { pins, verifyRsUrl } from "../data/site";
         installer, including this one. So Fossroot is built to need as little
         trust as possible. The bundle's signed checksum manifest is verified
         back to DoD root certificates whose SHA-256 fingerprints are pinned in
-        the source code. Every certificate in the bundle must then chain — with
-        real RSA and ECDSA signature verification — to one of those pinned
+        the source code. Every certificate in the bundle must then chain, with
+        real RSA and ECDSA signature verification, to one of those pinned
         roots, or the entire bundle is rejected. One bad signature and nothing
         installs: it fails closed.
       </p>
 
       <div class="pins">
         <div class="pins-head">
-          <span class="pins-title">The four pinned anchors — every verification path ends here</span>
+          <span class="pins-title">The four pinned anchors: every verification path ends here</span>
           <a class="small" href={verifyRsUrl}>crates/fossroot-core/src/verify.rs →</a>
         </div>
         <ul class="pins-body" role="list">
