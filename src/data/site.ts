@@ -31,29 +31,29 @@ export type DownloadRow = {
 };
 
 export const release = {
-  version: "0.4.0",
-  tag: "v0.4.0",
-  date: "2026-12-11",
-  url: "https://github.com/danielneustadter/fossroot/releases/tag/v0.4.0",
+  version: "0.4.1",
+  tag: "v0.4.1",
+  date: "2026-12-12",
+  url: "https://github.com/danielneustadter/fossroot/releases/tag/v0.4.1",
   checksumsNote:
     "Hashes below are copied from the checksum files published with the release itself. Every file also carries a signed build-provenance attestation: gh attestation verify <file> --repo danielneustadter/fossroot",
   downloads: [
     {
       os: "Windows",
-      file: "fossroot-0.4.0-windows-x86_64.exe",
-      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot-0.4.0-windows-x86_64.exe",
-      size: "4.9 MB",
-      sha256: "449e54d0f1173fa303bf890daebb11bff2b58d5dfeac09bb7408237eeb415661",
+      file: "fossroot-0.4.1-windows-x86_64.exe",
+      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.1/fossroot-0.4.1-windows-x86_64.exe",
+      size: "5.0 MB",
+      sha256: "be293ccdaa1c0c34171a6135b7eff70a201c5f49ad977e619b8bd934bc916e13",
       alternates: [
         {
           label: "Command-line version (fossroot-cli.exe)",
-          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot-cli-0.4.0-windows-x86_64.exe",
-          sha256: "f27d3fcde56b3371df224e754baec94d9074d6a7bce091234e62bae0d0c720c7",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.1/fossroot-cli-0.4.1-windows-x86_64.exe",
+          sha256: "d64ff9f131066ba1d17ff1d5b1fc31eae98fca4057f55b2239110acafb151888",
         },
         {
           label: "ARM64",
-          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot-0.4.0-windows-arm64.exe",
-          sha256: "a270bdbff862a97b0498acb51dcbbd81747e600d956667baa94e5f868e3fd517",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.1/fossroot-0.4.1-windows-arm64.exe",
+          sha256: "8d4c8a00a6ec7756fe2071651b963cb79ce67c3372aa2fd3c44bf29f9e177c61",
         },
       ],
       validated: true,
@@ -64,15 +64,15 @@ export const release = {
     },
     {
       os: "macOS",
-      file: "Fossroot-0.4.0-macos-universal.dmg",
-      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/Fossroot-0.4.0-macos-universal.dmg",
-      size: "5.7 MB",
-      sha256: "e152abb4cbb926daa158a08f31ded686047a96107f65ebfae639a35fe292e817",
+      file: "Fossroot-0.4.1-macos-universal.dmg",
+      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.1/Fossroot-0.4.1-macos-universal.dmg",
+      size: "5.8 MB",
+      sha256: "c3628da2aa75022b932a373f3a8df378d6d06808e43a2f25547d09ccd33dfded",
       alternates: [
         {
           label: "zip",
-          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/Fossroot-0.4.0-macos-universal.zip",
-          sha256: "ed86c277757fa081d848c2d64646a7b76d2b23726e90bd7e6d98d4e673aebd2d",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.1/Fossroot-0.4.1-macos-universal.zip",
+          sha256: "7fb637c32b17ca57156e5d17ba112098621dc4ce291bd17992ed73b4ed0bf89d",
         },
       ],
       validated: true,
@@ -83,24 +83,24 @@ export const release = {
     },
     {
       os: "Linux",
-      file: "fossroot_0.4.0-1_amd64.deb",
-      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot_0.4.0-1_amd64.deb",
+      file: "fossroot_0.4.1-1_amd64.deb",
+      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.1/fossroot_0.4.1-1_amd64.deb",
       size: "3.1 MB",
-      sha256: "77e25103081999c7da94da53a4b980eff25bfbb1b475794c0a1e1b865142d204",
+      sha256: "98cd954c4662473f706db03eab66ad83f26af083a49377a7734a42270d4e07c1",
       alternates: [
         {
           label: "RPM",
-          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot-0.4.0-1.x86_64.rpm",
-          sha256: "d34d14365c17fe50eefa810bf01a798b438a4b1e16df040bc29e7f0eaebc5cfa",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.1/fossroot-0.4.1-1.x86_64.rpm",
+          sha256: "c6e46d3a161a891b0704047ab87867d0e2213b352f49745eac9965e17030e7ec",
         },
         {
           label: "AppImage",
-          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/Fossroot-0.4.0-x86_64.AppImage",
-          sha256: "e91d9931147dd8920dfaf9a27dc6f573948206ae2f28f4e7599218135fb7151d",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.1/Fossroot-0.4.1-x86_64.AppImage",
+          sha256: "b3df74d087155ecbc1ee5379b067bef985d73469ce0982ce09a10178a69ebe0a",
         },
         {
           label: "arm64 / aarch64 builds",
-          href: "https://github.com/danielneustadter/fossroot/releases/tag/v0.4.0",
+          href: "https://github.com/danielneustadter/fossroot/releases/tag/v0.4.1",
           sha256: "see SHA256SUMS.linux-aarch64",
         },
       ],
