@@ -32,10 +32,13 @@ import { site } from "../data/site";
       <details>
         <summary>Do I need administrator rights?</summary>
         <p>
-          Not for the normal case. Fossroot installs to your own user's
-          certificate store by default, and Windows shows its own built-in
-          confirmation for each root certificate. Machine-wide install is
-          available but requires an elevated shell, so it is always your explicit choice.
+          Not on Windows or a Mac in the normal case. Fossroot installs to your
+          own user's certificate store by default, and the operating system
+          shows its own confirmation for each root certificate. Machine-wide
+          install is always your explicit choice: the app asks for an
+          administrator password (on Windows, through "Relaunch as admin").
+          Linux has only one system-wide store, so there it always asks for
+          your password.
         </p>
       </details>
 
