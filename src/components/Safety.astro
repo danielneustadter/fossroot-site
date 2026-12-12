@@ -22,13 +22,14 @@ import { pins, verifyRsUrl } from "../data/site";
         </dd>
       </div>
       <div class="answer">
-        <dt>It sounds like it needs administrator rights. It doesn't.</dt>
+        <dt>It sounds like it needs administrator rights. Usually it doesn't.</dt>
         <dd>
-          By default it installs to your own user's certificate store, no admin
-          prompt involved, and on Windows, the operating system still shows
-          its own confirmation for every root certificate. Machine-wide install
-          exists, but you have to ask for it from an elevated shell, like
-          anything else.
+          On Windows and Macs it installs to your own user's certificate store
+          by default, no admin prompt involved, and the operating system still
+          shows its own confirmation for every root certificate. Machine-wide
+          install only happens when you ask for it and approve the
+          administrator prompt. Linux has a single system-wide store, so there
+          your password is always required.
         </dd>
       </div>
       <div class="answer">
