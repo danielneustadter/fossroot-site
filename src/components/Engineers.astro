@@ -26,6 +26,7 @@ fossroot
 <span class="t-dim"># read-only verification + coverage report</span>
 fossroot status
 fossroot status --json
+fossroot status --check   <span class="t-dim"># exit 1 = missing, 2 = stale</span>
 
 <span class="t-dim"># install missing certs (current user, no admin)</span>
 fossroot install
@@ -33,17 +34,24 @@ fossroot install
 <span class="t-dim"># machine-wide + prune stale DoD CAs (elevated)</span>
 fossroot install --machine --prune
 
-<span class="t-dim"># uninstall everything the bundle manages</span>
+<span class="t-dim"># remove every cert in the current bundle</span>
 fossroot remove
 
 <span class="t-dim"># dump .cer files + PEM chain (Firefox, WSL, ...)</span>
-fossroot export --out d:
+fossroot export --out certs
+
+<span class="t-dim"># check a bundle file, touch nothing</span>
+fossroot verify bundle.zip
 
 <span class="t-dim"># air-gapped: use a hand-carried bundle</span>
 fossroot status --offline bundle.zip
 
-<span class="t-dim"># ECA / JITC / WCF bundle groups</span>
-fossroot --group eca status</pre>
+<span class="t-dim"># ECA / JITC / WCF bundle groups; corporate proxy</span>
+fossroot --group eca status
+fossroot --proxy http://proxy:8080 status
+
+<span class="t-dim"># Windows terminals and scripts: the console build</span>
+fossroot-cli.exe install --yes</pre>
 
       <div class="table-wrap platforms-wrap">
         <table>
@@ -64,7 +72,7 @@ fossroot --group eca status</pre>
             <tr>
               <td>Linux</td>
               <td><code>update-ca-certificates</code> / <code>update-ca-trust</code></td>
-              <td><span class="badge badge-warn">hardware validation pending</span></td>
+              <td><span class="badge badge-verify">runtime-verified in CI</span></td>
             </tr>
           </tbody>
         </table>
@@ -72,7 +80,8 @@ fossroot --group eca status</pre>
     </div>
     <p class="small muted table-note">
       All three platforms build, test, clippy, and fmt on every push via the CI
-      matrix. <code>fossroot status --json</code> is script-friendly, so you can drop it
+      matrix, and real install/remove runs against the system trust store on
+      Windows and Linux. Every bundle group&rsquo;s root CAs are pinned, not just DoD&rsquo;s. <code>fossroot status --json</code> is script-friendly, so you can drop it
       in a login script or a compliance check.
     </p>
   </div>

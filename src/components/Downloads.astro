@@ -68,10 +68,10 @@ const date = new Date(release.date + "T00:00:00Z").toLocaleDateString("en-US", {
         release published. Open a terminal in your download folder:
       </p>
       <pre><code><span class="dim"># Windows (PowerShell or Command Prompt)</span>
-certutil -hashfile fossroot.exe SHA256
+certutil -hashfile fossroot-{release.version}-windows-x86_64.exe SHA256
 
 <span class="dim"># Linux</span>
-sha256sum fossroot_0.2.0-1_amd64.deb</code></pre>
+sha256sum fossroot_{release.version}-1_amd64.deb</code></pre>
       <p class="small muted">
         The output should match the SHA-256 shown above exactly. If it doesn't,
         delete the file.

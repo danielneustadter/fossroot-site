@@ -31,60 +31,87 @@ export type DownloadRow = {
 };
 
 export const release = {
-  version: "0.2.0",
-  tag: "v0.2.0",
-  date: "2026-08-02",
-  url: "https://github.com/danielneustadter/fossroot/releases/tag/v0.2.0",
+  version: "0.4.0",
+  tag: "v0.4.0",
+  date: "2026-12-11",
+  url: "https://github.com/danielneustadter/fossroot/releases/tag/v0.4.0",
   checksumsNote:
-    "Hashes below are copied from the checksum files published with the release itself.",
+    "Hashes below are copied from the checksum files published with the release itself. Every file also carries a signed build-provenance attestation: gh attestation verify <file> --repo danielneustadter/fossroot",
   downloads: [
     {
       os: "Windows",
-      file: "fossroot.exe",
-      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.2.0/fossroot.exe",
-      size: "4.8 MB",
-      sha256: "4b0c0126ffc287fc545d3bac97918018f2e884adf6ab534caf4fb22cde84df71",
+      file: "fossroot-0.4.0-windows-x86_64.exe",
+      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot-0.4.0-windows-x86_64.exe",
+      size: "4.9 MB",
+      sha256: "449e54d0f1173fa303bf890daebb11bff2b58d5dfeac09bb7408237eeb415661",
+      alternates: [
+        {
+          label: "Command-line version (fossroot-cli.exe)",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot-cli-0.4.0-windows-x86_64.exe",
+          sha256: "f27d3fcde56b3371df224e754baec94d9074d6a7bce091234e62bae0d0c720c7",
+        },
+        {
+          label: "ARM64",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot-0.4.0-windows-arm64.exe",
+          sha256: "a270bdbff862a97b0498acb51dcbbd81747e600d956667baa94e5f868e3fd517",
+        },
+      ],
+      validated: true,
       signing: {
         state: "unsigned",
-        note: "Not yet code-signed, so Windows SmartScreen will warn on first run. Verify the SHA-256 above instead, or build from source.",
+        note: "Not yet code-signed, so Windows SmartScreen will warn on first run (More info, then Run anyway). Verify the SHA-256 above first. Double-click for the app; use fossroot-cli.exe in a terminal or script.",
       },
     },
     {
       os: "macOS",
-      file: null,
-      href: null,
-      size: null,
-      sha256: null,
-      signing: { state: "none", note: "" },
+      file: "Fossroot-0.4.0-macos-universal.dmg",
+      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/Fossroot-0.4.0-macos-universal.dmg",
+      size: "5.7 MB",
+      sha256: "e152abb4cbb926daa158a08f31ded686047a96107f65ebfae639a35fe292e817",
+      alternates: [
+        {
+          label: "zip",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/Fossroot-0.4.0-macos-universal.zip",
+          sha256: "ed86c277757fa081d848c2d64646a7b76d2b23726e90bd7e6d98d4e673aebd2d",
+        },
+      ],
       validated: true,
-      note: "macOS support is validated on real hardware (Apple Silicon: full install, status, and remove roundtrip, PR #1). A prebuilt, notarized download isn't published yet; until it is, build from source with one command: cargo build --release.",
+      signing: {
+        state: "unsigned",
+        note: "Universal (Apple Silicon and Intel). Signed but not yet notarized: on first launch open System Settings, Privacy & Security, and click Open Anyway.",
+      },
     },
     {
       os: "Linux",
-      file: "fossroot_0.2.0-1_amd64.deb",
-      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.2.0/fossroot_0.2.0-1_amd64.deb",
-      size: "3.2 MB",
-      sha256: "6519202a9854a24f5e2977ccaf868b64d3d400708727ebe5692f3bd32fb1afc3",
+      file: "fossroot_0.4.0-1_amd64.deb",
+      href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot_0.4.0-1_amd64.deb",
+      size: "3.1 MB",
+      sha256: "77e25103081999c7da94da53a4b980eff25bfbb1b475794c0a1e1b865142d204",
       alternates: [
         {
           label: "RPM",
-          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.2.0/fossroot-0.2.0-1.x86_64.rpm",
-          sha256: "a73a912ee7b87f8785267059ad8f05464b609421e9a519469b6fc46b60f78502",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/fossroot-0.4.0-1.x86_64.rpm",
+          sha256: "d34d14365c17fe50eefa810bf01a798b438a4b1e16df040bc29e7f0eaebc5cfa",
         },
         {
           label: "AppImage",
-          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.2.0/Fossroot-0.2.0-x86_64.AppImage",
-          sha256: "0539206c1eb3c002a27b7907308328f9a29aa40210b09aa89946e550d015b4be",
+          href: "https://github.com/danielneustadter/fossroot/releases/download/v0.4.0/Fossroot-0.4.0-x86_64.AppImage",
+          sha256: "e91d9931147dd8920dfaf9a27dc6f573948206ae2f28f4e7599218135fb7151d",
+        },
+        {
+          label: "arm64 / aarch64 builds",
+          href: "https://github.com/danielneustadter/fossroot/releases/tag/v0.4.0",
+          sha256: "see SHA256SUMS.linux-aarch64",
         },
       ],
+      validated: true,
       signing: {
         state: "unsigned",
-        note: "Packages are not yet signed; a SHA256SUMS file ships with the release. Hardware validation of the Linux trust-store integration is still in progress.",
+        note: "Packages are not yet signed; a SHA256SUMS file ships with the release. Install and removal are exercised against a real system trust store in CI on every push.",
       },
     },
   ] as DownloadRow[],
 };
-
 /** The four pinned anchors, verbatim from crates/fossroot-core/src/verify.rs */
 export const pins = [
   { name: "DoD Root CA 3", sha256: "b107b33f453e5510f68e513110c6f6944bacc263df0137f821c1b3c2f8f863d2" },
