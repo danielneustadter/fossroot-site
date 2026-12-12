@@ -11,7 +11,7 @@ export const site = {
   description:
     "Fossroot is a free, open-source replacement for DISA InstallRoot. It installs the DoD certificates your personal Windows, Mac, or Linux computer needs to reach military websites, fetched live from DISA and verified against roots pinned in public source code.",
   repo: "https://github.com/danielneustadter/fossroot",
-  // Contact is GitHub issues until a domain mailbox exists (see docs/redesign/02-trust-engineering.md).
+  // Contact is GitHub issues until a domain mailbox exists.
   contact: "https://github.com/danielneustadter/fossroot/issues",
 };
 

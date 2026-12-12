@@ -1,10 +1,10 @@
 # fossroot-site
 
-Marketing / trust site for [Fossroot](https://github.com/danielneustadter/fossroot) —
+Marketing / trust site for [Fossroot](https://github.com/danielneustadter/fossroot):
 the open-source, cross-platform replacement for DISA InstallRoot.
 
-Astro 6, fully static, hand-authored tokens-first CSS ("civic paper" design system —
-see `docs/redesign/`). Client JS is limited to four small things: the theme toggle,
+Astro 6, fully static, hand-authored tokens-first CSS ("civic paper" design system;
+tokens live in `src/styles/global.css`). Client JS is limited to four small things: the theme toggle,
 the OS-detected download button, copy-hash buttons, and the animated terminal replay.
 The page is fully usable with JS disabled.
 
@@ -21,7 +21,7 @@ pnpm assets     # regenerate favicons + OG card into public/
 
 ## Updating for a new Fossroot release
 
-Everything the page claims about releases lives in **`src/data/site.ts`** — version,
+Everything the page claims about releases lives in **`src/data/site.ts`**: version,
 dates, download URLs, sizes, and SHA-256 hashes (copy them from the release's own
 checksum files; never retype). When macOS ships a validated binary, fill in its row
 and drop the "no download yet" state; the platform-status badges in the Engineers
@@ -39,7 +39,7 @@ section live in `src/components/Engineers.astro`.
 ## Structure
 
 ```
-src/data/site.ts        release facts, pins, URLs — the only file a release touches
+src/data/site.ts        release facts, pins, URLs; the only file a release touches
 src/styles/global.css   design tokens + base styles
 src/layouts/Layout.astro
 src/components/         Nav · Hero · How · Pipeline (SVG) · Downloads · Safety ·
@@ -47,7 +47,6 @@ src/components/         Nav · Hero · How · Pipeline (SVG) · Downloads · Saf
 src/pages/index.astro   single page; robots.txt.ts generates robots + sitemap link
 public/                 _headers, theme.js, favicons, OG card, screenshots
 scripts/build-assets.mjs  favicon set + OG card generator (sharp)
-docs/redesign/          design system, briefs, changelog
 ```
 
 > **Note:** Fossroot is an unofficial community tool, not affiliated with, endorsed

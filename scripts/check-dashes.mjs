@@ -6,7 +6,7 @@ import { join, extname } from "node:path";
 
 const roots = ["src", "public"];
 const exts = new Set([".astro", ".ts", ".js", ".mjs", ".css", ".html", ".md", ".json", ".svg", ".txt", ".webmanifest", ""]);
-const bad = /[–—]|&mdash;|&ndash;/;
+const bad = /[\u2013\u2014]|&mdash;|&ndash;/;
 const hits = [];
 
 function walk(dir) {
