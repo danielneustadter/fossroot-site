@@ -17,14 +17,14 @@ const shield = (stroke, check, opts = {}) => `
   <path d="M20 32 L28 40 L44 24" fill="none" stroke="${check}" stroke-width="6"
         stroke-linecap="round" stroke-linejoin="round"/>`;
 
-/** Mark on opaque paper — used for touch/app icons. */
+/** Mark on opaque paper, used for touch/app icons. */
 const iconSvg = (size) => `
 <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
   <rect width="64" height="64" fill="${PAPER}"/>
   ${shield(INK, VERIFY)}
 </svg>`;
 
-/** Transparent mark — used for the classic favicon PNGs / ICO. */
+/** Transparent mark, used for the classic favicon PNGs / ICO. */
 const markSvg = (size) => `
 <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
   ${shield(INK, VERIFY)}
@@ -41,7 +41,7 @@ const ogSvg = `
   <text x="96" y="430" font-family="Public Sans, Helvetica, Arial, sans-serif"
         font-size="34" fill="#4c4f52">Verified against DoD roots pinned in public code.</text>
   <text x="96" y="540" font-family="ui-monospace, Menlo, monospace"
-        font-size="26" fill="${VERIFY}">✓ Windows · macOS · Linux — fossroot.com</text>
+        font-size="26" fill="${VERIFY}">✓ Windows · macOS · Linux · fossroot.com</text>
 </svg>`;
 
 const png = (svg, size) =>

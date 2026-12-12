@@ -1,6 +1,6 @@
 /*
   fossroot.com: civic paper.
-  Tokens are the source of truth (docs/redesign/01-design-system.md).
+  Tokens below are the source of truth for the design system.
   Light is the identity; dark is a faithful translation, not a second brand.
 */
 
@@ -9,7 +9,7 @@
   --ink: #1a1d21;
   --card: #ffffff;
 
-  /* Ink ramp: 5 structural steps (arlan-vault note #4), values derived from
+  /* Ink ramp: 5 structural steps, values derived from
      --ink and verified against --paper: body 15.5:1 · muted 7.0:1 · soft 5.0:1 */
   --ink-muted: color-mix(in srgb, var(--ink) 74%, var(--paper));
   --ink-soft: color-mix(in srgb, var(--ink) 64%, var(--paper));
@@ -24,7 +24,7 @@
   --warn-soft: color-mix(in srgb, var(--warn) 8%, var(--paper));
   --fail: #c0392f;
 
-  /* Warm-tinted blacks (arlan's blue-tinted ring, re-aimed at warm paper) */
+  /* Warm-tinted blacks for rings and shadows on warm paper */
   --ring: 0 0 0 1px rgba(40, 34, 28, 0.08), 0 1px 3px rgba(40, 34, 28, 0.09);
   --ring-deep: 0 0 0 1px rgba(40, 34, 28, 0.08), 0 14px 36px rgba(40, 34, 28, 0.12);
 
@@ -150,7 +150,7 @@ html[data-theme="dark"] .btn-primary { color: #0c130d; }
 .badge-warn { background: var(--warn-soft); color: var(--warn); }
 .badge-plain { background: var(--ink-line); color: var(--ink-muted); }
 
-/* ---------- copy control (arlan CopyButton: no icon, the word is the
+/* ---------- copy control (no icon, the word is the
    affordance; confirmation is a text swap to verify-green, not a toast) ---------- */
 
 .copy {
